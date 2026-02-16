@@ -1,0 +1,200 @@
+{
+  "run_name": "naive_v0",
+  "models": {
+    "embedding": "nomic-embed-text:latest",
+    "generation": "llama3.1:8b"
+  },
+  "metrics": {
+    "correctness": 0.3527,
+    "retrieval_hit_at_k": 0.9,
+    "faithfulness": 1.0,
+    "latency_ms": 920.88,
+    "cost_usd": 0.0
+  },
+  "counts": {
+    "num_questions": 10,
+    "num_chunks_indexed": 10
+  },
+  "per_question": [
+    {
+      "qid": "q001",
+      "question": "What are the core steps in a naive RAG pipeline?",
+      "gold_answer": "Chunking, embedding, vector search, prompt assembly, and answer generation.",
+      "pred_answer": "The core steps in a naive RAG pipeline are:\n\n1. Chunking\n2. Embedding\n3. Vector search\n4. Prompt assembly\n5. Answer generation",
+      "gold_doc_ids": [
+        "doc_001"
+      ],
+      "retrieved_doc_ids": [
+        "doc_001",
+        "doc_010",
+        "doc_007",
+        "doc_002"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.5161290322580644,
+      "latency_ms": 901.6618339992419
+    },
+    {
+      "qid": "q002",
+      "question": "Why is chunk overlap used?",
+      "gold_answer": "Overlap preserves continuity between neighboring chunks.",
+      "pred_answer": "Chunk overlap is used to help preserve continuity between adjacent chunks by ensuring that parts of a chunk are not repeated in an overlapping part of the next chunk. This way, important context is not missed when splitting long documents into smaller pieces for retrieval.",
+      "gold_doc_ids": [
+        "doc_002"
+      ],
+      "retrieved_doc_ids": [
+        "doc_002",
+        "doc_001",
+        "doc_004",
+        "doc_007"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.1739130434782609,
+      "latency_ms": 976.1659169998893
+    },
+    {
+      "qid": "q003",
+      "question": "Why must query and document embeddings use the same model?",
+      "gold_answer": "They must share the same vector space so nearest-neighbor similarity is meaningful.",
+      "pred_answer": "Both query and document embeddings must use the same model so that nearest-neighbor search can return relevant chunks in RAG systems, as similar meanings should have vectors that are close in vector space (Context [3]).",
+      "gold_doc_ids": [
+        "doc_003"
+      ],
+      "retrieved_doc_ids": [
+        "doc_004",
+        "doc_007",
+        "doc_003",
+        "doc_002"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.3404255319148936,
+      "latency_ms": 852.1420000006401
+    },
+    {
+      "qid": "q004",
+      "question": "What does top-k retrieval mean in vector search?",
+      "gold_answer": "Returning the k most similar chunks to the query embedding.",
+      "pred_answer": "In vector search, top-k retrieval refers to returning the k most similar documents or chunks that match a given query embedding, based on their cosine similarity scores. This means that instead of returning all possible matches, the system returns only the top k most relevant results. (Context [4])",
+      "gold_doc_ids": [
+        "doc_004"
+      ],
+      "retrieved_doc_ids": [
+        "doc_008",
+        "doc_003",
+        "doc_001",
+        "doc_004"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.36,
+      "latency_ms": 1030.716708
+    },
+    {
+      "qid": "q005",
+      "question": "How does prompt augmentation reduce hallucinations?",
+      "gold_answer": "It grounds the response in retrieved context and instructs the model to say I don't know when context is missing.",
+      "pred_answer": "Prompt augmentation reduces hallucinations by telling the model to use only the provided context and to say 'I don't know' when the answer is missing. This makes the model more robust and less likely to make things up (hallucinate).",
+      "gold_doc_ids": [
+        "doc_005"
+      ],
+      "retrieved_doc_ids": [
+        "doc_005",
+        "doc_007",
+        "doc_001",
+        "doc_002"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.5,
+      "latency_ms": 969.2775409994283
+    },
+    {
+      "qid": "q006",
+      "question": "Name two non-accuracy metrics for RAG evaluation.",
+      "gold_answer": "Faithfulness and retrieval hit@k (also latency or cost).",
+      "pred_answer": "Latency and cost.",
+      "gold_doc_ids": [
+        "doc_006"
+      ],
+      "retrieved_doc_ids": [
+        "doc_006",
+        "doc_004",
+        "doc_009",
+        "doc_010"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.5,
+      "latency_ms": 423.186999999416
+    },
+    {
+      "qid": "q007",
+      "question": "What is HyDE used for?",
+      "gold_answer": "HyDE generates a hypothetical passage for embedding to improve retrieval recall.",
+      "pred_answer": "HyDE (Hypothetical Document Embeddings) is used to create a synthetic answer-like passage from the query and then embed that passage for retrieval, which can improve recall for ambiguous or sparse queries but adds extra model calls and increases latency.",
+      "gold_doc_ids": [
+        "doc_007"
+      ],
+      "retrieved_doc_ids": [
+        "doc_001",
+        "doc_007",
+        "doc_008",
+        "doc_004"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.375,
+      "latency_ms": 938.7926669996887
+    },
+    {
+      "qid": "q008",
+      "question": "Why combine dense and lexical retrieval?",
+      "gold_answer": "To capture both semantic similarity and exact keyword matching.",
+      "pred_answer": "To combine dense and lexical retrieval is to capture both semantics (dense vector search) and exact keyword matches (lexical search such as BM25), which improves robustness, especially for identifiers and rare terms.",
+      "gold_doc_ids": [
+        "doc_008"
+      ],
+      "retrieved_doc_ids": [
+        "doc_008",
+        "doc_001",
+        "doc_002",
+        "doc_007"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.3428571428571429,
+      "latency_ms": 875.9507909999229
+    },
+    {
+      "qid": "q009",
+      "question": "When is Graph RAG especially useful?",
+      "gold_answer": "For multi-hop reasoning across linked entities and relationships.",
+      "pred_answer": "I don't know the specific context of Graph RAG, but I see that it's mentioned in [2] as part of Retrieval-Augmented Generation (RAG). However, without more information about what Graph RAG is or when it's useful, I can only provide a general answer.\n\nBut based on the provided text, I can say that Graph RAG is part of RAG, which combines retrieval and text generation.",
+      "gold_doc_ids": [
+        "doc_009"
+      ],
+      "retrieved_doc_ids": [
+        "doc_007",
+        "doc_001",
+        "doc_010",
+        "doc_008"
+      ],
+      "retrieval_hit": 0.0,
+      "correctness_f1": 0.03571428571428571,
+      "latency_ms": 1380.931583000347
+    },
+    {
+      "qid": "q010",
+      "question": "What is the purpose of Adaptive RAG routing?",
+      "gold_answer": "To choose lightweight or multi-step paths based on query complexity, balancing quality, latency, and cost.",
+      "pred_answer": "The purpose of Adaptive RAG routing is to balance quality, latency, and cost by directing simple questions through a lightweight path and complex questions through a more resource-intensive multi-step retrieval or reasoning process.",
+      "gold_doc_ids": [
+        "doc_010"
+      ],
+      "retrieved_doc_ids": [
+        "doc_010",
+        "doc_007",
+        "doc_001",
+        "doc_009"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.3829787234042554,
+      "latency_ms": 859.940249999454
+    }
+  ]
+}

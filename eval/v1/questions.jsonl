@@ -1,0 +1,10 @@
+{"qid":"q001","question":"What are the core steps in a naive RAG pipeline?","answer":"Chunking, embedding, vector search, prompt assembly, and answer generation.","gold_doc_ids":["doc_001"]}
+{"qid":"q002","question":"Why is chunk overlap used?","answer":"Overlap preserves continuity between neighboring chunks.","gold_doc_ids":["doc_002"]}
+{"qid":"q003","question":"Why must query and document embeddings use the same model?","answer":"They must share the same vector space so nearest-neighbor similarity is meaningful.","gold_doc_ids":["doc_003"]}
+{"qid":"q004","question":"What does top-k retrieval mean in vector search?","answer":"Returning the k most similar chunks to the query embedding.","gold_doc_ids":["doc_004"]}
+{"qid":"q005","question":"How does prompt augmentation reduce hallucinations?","answer":"It grounds the response in retrieved context and instructs the model to say I don't know when context is missing.","gold_doc_ids":["doc_005"]}
+{"qid":"q006","question":"Name two non-accuracy metrics for RAG evaluation.","answer":"Faithfulness and retrieval hit@k (also latency or cost).","gold_doc_ids":["doc_006"]}
+{"qid":"q007","question":"What is HyDE used for?","answer":"HyDE generates a hypothetical passage for embedding to improve retrieval recall.","gold_doc_ids":["doc_007"]}
+{"qid":"q008","question":"Why combine dense and lexical retrieval?","answer":"To capture both semantic similarity and exact keyword matching.","gold_doc_ids":["doc_008"]}
+{"qid":"q009","question":"When is Graph RAG especially useful?","answer":"For multi-hop reasoning across linked entities and relationships.","gold_doc_ids":["doc_009"]}
+{"qid":"q010","question":"What is the purpose of Adaptive RAG routing?","answer":"To choose lightweight or multi-step paths based on query complexity, balancing quality, latency, and cost.","gold_doc_ids":["doc_010"]}
