@@ -1,0 +1,128 @@
+[
+  {
+    "subject": "Retrieval-Augmented Generation (RAG)",
+    "predicate": "combines",
+    "object": "retrieval and text generation",
+    "doc_id": "doc_001"
+  },
+  {
+    "subject": "A retriever",
+    "predicate": "finds",
+    "object": "relevant context chunks from a knowledge base",
+    "doc_id": "doc_001"
+  },
+  {
+    "subject": "a generator",
+    "predicate": "uses",
+    "object": "that context to answer a question",
+    "doc_id": "doc_001"
+  },
+  {
+    "subject": "A naive RAG pipeline",
+    "predicate": "usually includes",
+    "object": "chunking, embedding, vector search, prompt assembly, and answer generation",
+    "doc_id": "doc_001"
+  },
+  {
+    "subject": "Chunking",
+    "predicate": "splits",
+    "object": "long documents into smaller pieces for retrieval",
+    "doc_id": "doc_002"
+  },
+  {
+    "subject": "Common approaches",
+    "predicate": "include",
+    "object": "fixed-size chunks and semantic chunks",
+    "doc_id": "doc_002"
+  },
+  {
+    "subject": "chunks",
+    "predicate": "are too large",
+    "object": "retrieval may be noisy",
+    "doc_id": "doc_002"
+  },
+  {
+    "subject": "chunks",
+    "predicate": "are too small",
+    "object": "the model may miss important context",
+    "doc_id": "doc_002"
+  },
+  {
+    "subject": "Embeddings",
+    "predicate": "convert",
+    "object": "text into vectors",
+    "doc_id": "doc_003"
+  },
+  {
+    "subject": "Similar meanings",
+    "predicate": "should have",
+    "object": "vectors that are close in vector space",
+    "doc_id": "doc_003"
+  },
+  {
+    "subject": "Vector databases",
+    "predicate": "store",
+    "object": "embeddings",
+    "doc_id": "doc_004"
+  },
+  {
+    "subject": "Vector databases",
+    "predicate": "support",
+    "object": "nearest-neighbor retrieval",
+    "doc_id": "doc_004"
+  },
+  {
+    "subject": "the database",
+    "predicate": "returns",
+    "object": "top-k similar chunks",
+    "doc_id": "doc_004"
+  },
+  {
+    "subject": "Retrieval quality",
+    "predicate": "strongly affects",
+    "object": "final answer quality in RAG",
+    "doc_id": "doc_004"
+  },
+  {
+    "subject": "Prompt augmentation",
+    "predicate": "inserts",
+    "object": "retrieved context into the model prompt",
+    "doc_id": "doc_005"
+  },
+  {
+    "subject": "RAG evaluation",
+    "predicate": "should measure",
+    "object": "more than final answer correctness",
+    "doc_id": "doc_006"
+  },
+  {
+    "subject": "Hypothetical Document Embeddings (HyDE)",
+    "predicate": "creates",
+    "object": "a synthetic answer-like passage from the query",
+    "doc_id": "doc_007"
+  },
+  {
+    "subject": "Hybrid retrieval",
+    "predicate": "combines",
+    "object": "dense vector search with lexical search such as BM25",
+    "doc_id": "doc_008"
+  },
+  {
+    "subject": "Graph RAG",
+    "predicate": "builds",
+    "object": "a graph of entities and relationships",
+    "doc_id": "doc_009"
+  },
+  {
+    "subject": "It",
+    "predicate": "help with",
+    "object": "multi-hop reasoning where answers depend on linked facts across documents",
+    "doc_id": "doc_009"
+  },
+  {
+    "subject": "Adaptive RAG",
+    "predicate": "routes",
+    "object": "queries",
+    "doc_id": "doc_010"
+  }
+]

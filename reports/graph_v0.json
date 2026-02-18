@@ -1,0 +1,199 @@
+{
+  "run_name": "graph_v1",
+  "metrics": {
+    "correctness": 0.2439,
+    "retrieval_hit_at_k": 0.9,
+    "faithfulness": 1.0,
+    "latency_ms": 1822.87,
+    "cost_usd": 0.0
+  },
+  "counts": {
+    "num_questions": 10,
+    "num_facts_in_graph": 21
+  },
+  "per_question": [
+    {
+      "qid": "q001",
+      "question": "What are the core steps in a naive RAG pipeline?",
+      "gold_answer": "Chunking, embedding, vector search, prompt assembly, and answer generation.",
+      "pred_answer": "The core steps in a naive RAG pipeline include:\n\n1. Chunking\n2. Embedding\n3. Vector search\n4. Prompt assembly\n5. Answer generation",
+      "gold_doc_ids": [
+        "doc_001"
+      ],
+      "retrieved_doc_ids": [
+        "doc_007",
+        "doc_010",
+        "doc_002",
+        "doc_001"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.5161290322580644,
+      "latency_ms": 1577.3204579891171,
+      "retrieval_mode": "vector_fallback"
+    },
+    {
+      "qid": "q002",
+      "question": "Why is chunk overlap used?",
+      "gold_answer": "Overlap preserves continuity between neighboring chunks.",
+      "pred_answer": "I don't know. The provided information does not mention \"chunk overlap\" or its purpose. It only discusses the general process of a naive RAG pipeline, chunking, and retrieval methods.",
+      "gold_doc_ids": [
+        "doc_002"
+      ],
+      "retrieved_doc_ids": [
+        "doc_004",
+        "doc_002",
+        "doc_001"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.05714285714285715,
+      "latency_ms": 1185.2662499877624,
+      "retrieval_mode": "graph"
+    },
+    {
+      "qid": "q003",
+      "question": "Why must query and document embeddings use the same model?",
+      "gold_answer": "They must share the same vector space so nearest-neighbor similarity is meaningful.",
+      "pred_answer": "I don't know.\n\nThe provided text does not mention why query and document embeddings must use the same model. It only mentions that they are embedded with the \"same embedding model\" in RAG systems, but it doesn't explain the reason behind this requirement.",
+      "gold_doc_ids": [
+        "doc_003"
+      ],
+      "retrieved_doc_ids": [
+        "doc_007",
+        "doc_002",
+        "doc_004",
+        "doc_003"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.1568627450980392,
+      "latency_ms": 2261.0831250203773,
+      "retrieval_mode": "vector_fallback"
+    },
+    {
+      "qid": "q004",
+      "question": "What does top-k retrieval mean in vector search?",
+      "gold_answer": "Returning the k most similar chunks to the query embedding.",
+      "pred_answer": "According to the provided information, \"Given a query embedding, the database returns top-k similar chunks.\" This implies that \"top-k\" refers to returning the k most similar or relevant results (chunks) based on their similarity to the query embedding. In other words, it means retrieving the top k nearest neighbors in the vector space.\n\nSo, the answer is: Returning the k most similar or relevant results based on their similarity to the query embedding.",
+      "gold_doc_ids": [
+        "doc_004"
+      ],
+      "retrieved_doc_ids": [
+        "doc_004",
+        "doc_003",
+        "doc_001",
+        "doc_008"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.36,
+      "latency_ms": 2038.6589579866268,
+      "retrieval_mode": "vector_fallback"
+    },
+    {
+      "qid": "q005",
+      "question": "How does prompt augmentation reduce hallucinations?",
+      "gold_answer": "It grounds the response in retrieved context and instructs the model to say I don't know when context is missing.",
+      "pred_answer": "Prompt augmentation reduces hallucinations by telling the model to use only the provided context and to say 'I don't know' when the answer is missing, which improves factual grounding.",
+      "gold_doc_ids": [
+        "doc_005"
+      ],
+      "retrieved_doc_ids": [
+        "doc_007",
+        "doc_002",
+        "doc_005",
+        "doc_001"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.5652173913043478,
+      "latency_ms": 1792.7790409885347,
+      "retrieval_mode": "vector_fallback"
+    },
+    {
+      "qid": "q006",
+      "question": "Name two non-accuracy metrics for RAG evaluation.",
+      "gold_answer": "Faithfulness and retrieval hit@k (also latency or cost).",
+      "pred_answer": "Based on the provided information, I can infer that the two non-accuracy metrics for RAG (Reasoning and Generation) evaluation are:\n\n1. Fluency: This metric assesses how coherent and well-written the generated text is, regardless of its accuracy.\n2. Informativeness: This metric evaluates how much relevant and useful information the generated text contains.\n\nThese metrics align with the idea that RAG evaluation should measure more than just final answer correctness.",
+      "gold_doc_ids": [
+        "doc_006"
+      ],
+      "retrieved_doc_ids": [
+        "doc_006"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.031746031746031744,
+      "latency_ms": 2082.743082981324,
+      "retrieval_mode": "graph"
+    },
+    {
+      "qid": "q007",
+      "question": "What is HyDE used for?",
+      "gold_answer": "HyDE generates a hypothetical passage for embedding to improve retrieval recall.",
+      "pred_answer": "HyDE (Hypothetical Document Embeddings) is used to improve recall for ambiguous or sparse queries by creating a synthetic answer-like passage from the query, then embedding that passage for retrieval. This can add extra model calls and increase latency.",
+      "gold_doc_ids": [
+        "doc_007"
+      ],
+      "retrieved_doc_ids": [
+        "doc_007",
+        "doc_004",
+        "doc_001",
+        "doc_008"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.4166666666666667,
+      "latency_ms": 1810.8292079996318,
+      "retrieval_mode": "vector_fallback"
+    },
+    {
+      "qid": "q008",
+      "question": "Why combine dense and lexical retrieval?",
+      "gold_answer": "To capture both semantic similarity and exact keyword matching.",
+      "pred_answer": "According to the provided information, combining dense and lexical retrieval improves robustness, especially for identifiers and rare terms. This is because dense retrieval captures semantics (meaning) while lexical retrieval captures exact keyword matches. By combining both approaches, you can get a more comprehensive understanding of the query.",
+      "gold_doc_ids": [
+        "doc_008"
+      ],
+      "retrieved_doc_ids": [
+        "doc_007",
+        "doc_002",
+        "doc_001",
+        "doc_008"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.20833333333333334,
+      "latency_ms": 2175.192333990708,
+      "retrieval_mode": "vector_fallback"
+    },
+    {
+      "qid": "q009",
+      "question": "When is Graph RAG especially useful?",
+      "gold_answer": "For multi-hop reasoning across linked entities and relationships.",
+      "pred_answer": "I don't know.\n\nThe provided information does not mention \"Graph RAG\" at all. It only discusses Hypothetical Document Embeddings (HyDE), Retrieval-Augmented Generation (RAG), Adaptive RAG, and Hybrid retrieval.",
+      "gold_doc_ids": [
+        "doc_009"
+      ],
+      "retrieved_doc_ids": [
+        "doc_007",
+        "doc_010",
+        "doc_001",
+        "doc_008"
+      ],
+      "retrieval_hit": 0.0,
+      "correctness_f1": 0.05555555555555555,
+      "latency_ms": 2131.6775839950424,
+      "retrieval_mode": "vector_fallback"
+    },
+    {
+      "qid": "q010",
+      "question": "What is the purpose of Adaptive RAG routing?",
+      "gold_answer": "To choose lightweight or multi-step paths based on query complexity, balancing quality, latency, and cost.",
+      "pred_answer": "The purpose of Adaptive RAG (Route Aggregation) routing is to adaptively route queries.",
+      "gold_doc_ids": [
+        "doc_010"
+      ],
+      "retrieved_doc_ids": [
+        "doc_010"
+      ],
+      "retrieval_hit": 1.0,
+      "correctness_f1": 0.07142857142857144,
+      "latency_ms": 1173.18433301989,
+      "retrieval_mode": "graph"
+    }
+  ]
+}

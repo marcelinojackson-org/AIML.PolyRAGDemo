@@ -1,0 +1,33 @@
+project:
+  name: graph_rag
+  run_name: graph_v1
+
+paths:
+  docs_path: ../data/v1/docs.jsonl
+  eval_path: ../eval/v1/questions.jsonl
+  report_path: ../reports/graph_v0.json
+  chroma_persist_dir: ./.chroma
+  graph_artifact_path: ./artifacts/graph_v0.json
+
+models:
+  embedding: nomic-embed-text:latest
+  generation: llama3.1:8b
+  extraction: llama3.1:8b
+
+ollama:
+  host: http://localhost:11434
+  temperature: 0.0
+  max_tokens: 512
+
+chunking:
+  chunk_size: 700
+  chunk_overlap: 120
+
+retrieval:
+  top_k: 4
+  graph_hops: 2
+  max_graph_facts: 10
+  fallback_top_k: 4
+
+evaluation:
+  cost_usd: 0.0
