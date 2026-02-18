@@ -1,5 +1,17 @@
 # Naive RAG Complete Breakdown
 
+Sure! Here’s a markdown-style summary:
+	1.	Load documents: Read your source text.
+	2.	Chunk documents: Split text into overlapping chunks.
+	3.	Embed chunks: Convert chunks into vectors using the embedding model.
+	4.	Store vectors: Save these vectors in a vector database.
+	5.	Embed query: Convert your question into a vector.
+	6.	Retrieve top-k: Find the most similar chunks to your query.
+	7.	LLM prompt: Feed the question and top chunks to the LLM.
+	8.	Generate answer: LLM creates a final response based on context.
+
+Why RAG works: We retrieve the most relevant chunks (retrieval) and let the LLM generate an answer (generation). Keep embedding consistent for both chunks and queries. Tweak chunk size, top-k, and temperature for best results.
+
 ## Purpose
 This document is a full technical handoff of what was implemented and debugged for the first `naive_rag` baseline in `polyrag-demo`.
 
