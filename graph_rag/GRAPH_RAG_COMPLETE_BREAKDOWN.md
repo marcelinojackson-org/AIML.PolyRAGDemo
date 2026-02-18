@@ -1,5 +1,17 @@
 # Graph RAG Master Project Breakdown (v1.2 - CONVERSATIONAL GUIDE)
 
+# Breakdown
+	1.	Chunk your text into overlapping segments.
+	2.	Extract triples (subject, predicate, object) from each chunk.
+	3.	Insert these triples as nodes and edges into a knowledge graph.
+	4.	Also vectorize the same chunks and store them in a vector index.
+	5.	When a question comes, extract key entities from it using the LLM.
+	6.	Traverse the graph starting from those entities, collecting facts.
+	7.	If the facts are complete, package them into natural language and provide them to the LLM.
+	8.	If graph facts are missing or confidence is low, fall back to vector search.
+	9.	Either way, the LLM receives context—graph or vector—and answers.
+	10.	Return the final LLM response to the user.
+
 ## Purpose
 This document is a technical "Conversation Bridge" between human and AI. It contains enough detail for an AI assistant to explain the system's logic and architecture without requiring a full code review every turn.
 
